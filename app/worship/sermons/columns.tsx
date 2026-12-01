@@ -121,6 +121,7 @@ export const getColumns = (): ColumnDef<SermonDetails>[] => [
         case 'lunch': return <Badge className="w-15 bg-blue-50 text-blue-700 hover:bg-blue-100">午堂</Badge>
         case 'third': return <Badge className="w-15 bg-green-50 text-green-700 hover:bg-green-100">第三堂</Badge>
         case 'christmas': return <Badge className="w-15 bg-red-50 text-red-700 hover:bg-red-100">聖誕崇拜</Badge>
+        case 'joint': return <Badge className="w-15 bg-purple-50 text-purple-700 hover:bg-red-100">合堂</Badge>
         default: return null
       }
     },
