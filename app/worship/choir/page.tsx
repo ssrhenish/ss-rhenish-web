@@ -1,60 +1,102 @@
-import React from "react";
-import { CHOIR_HYMNS_DATA } from "./data";
+"use client"
+
+import React, { useEffect, useMemo, useState } from "react"
+import { Video, ExternalLink } from "lucide-react"
+import { getColumns, type ChoirHymnRow } from "./columns"
+import { DataTable } from "./data"
+
+const SAMPLE_CHOIR_DATA: ChoirHymnRow[] = [
+  {
+    id: 1,
+    date: "2025-01-01",
+    hymnName: "主恩頌",
+    choirGroup: "成年詩班",
+    conductorOrAccompanist: "指揮：陳導師 / 伴奏：林同工",
+    mp4: null,
+  },
+  {
+    id: 2,
+    date: "2025-02-14",
+    hymnName: "十架愛",
+    choirGroup: "恩典詩班",
+    conductorOrAccompanist: "指揮：張導師",
+    mp4: "250214_choir_mp4",
+  },
+  {
+    id: 3,
+    date: "2025-03-20",
+    hymnName: "復活的盼望",
+    choirGroup: "以馬內利詩班",
+    conductorOrAccompanist: "伴奏：黃同工",
+    mp4: null,
+  },
+]
 
 export default function ChoirHymnsPage() {
-  return (
-    <div className="bg-white text-[#555] font-sans antialiased overflow-x-hidden min-h-[80vh] flex flex-col justify-between">
-      <div>
-        {/* ─── 1. Header Section (Matching UAGB Container) ─── */}
-        <div className="alignfull bg-[var(--ast-global-color-5,#f9f9f9)] pt-16 md:pt-20 pb-12 px-6 sm:px-12 lg:px-16">
-          <div className="max-w-6xl mx-auto">
-            <div className="border-l-4 border-[var(--ast-global-color-2,#222)] pl-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-[var(--ast-global-color-2,#222)]">
-                <strong>詩班獻詩</strong>
-              </h2>
-            </div>
-          </div>
-        </div>
+  const columns = useMemo(() => getColumns(), [])
+  const [choirData, setChoirData] = useState<ChoirHymnRow[]>([])
 
-        {/* ─── 2. Table Section (Replicating Ninja Tables [ninja_tables id="1732"]) ─── */}
-        <div className="alignfull bg-[var(--ast-global-color-5,#f9f9f9)] pb-24 px-6 sm:px-12 lg:px-16">
-          <div className="max-w-6xl mx-auto overflow-x-auto">
-            <table className="w-full text-left border-collapse bg-white shadow-sm rounded-lg overflow-hidden text-sm md:text-base leading-[1.8]">
-              <thead>
-                <tr className="border-b border-slate-300 bg-slate-100/60">
-                  <th className="py-4 px-6 font-bold text-[var(--ast-global-color-2,#222)]">日期</th>
-                  <th className="py-4 px-6 font-bold text-[var(--ast-global-color-2,#222)]">獻詩名稱</th>
-                  <th className="py-4 px-6 font-bold text-[var(--ast-global-color-2,#222)]">詩班組別</th>
-                  <th className="py-4 px-6 font-bold text-[var(--ast-global-color-2,#222)]">指揮 / 伴奏</th>
-                </tr>
-              </thead>
-              <tbody>
-                {CHOIR_HYMNS_DATA.map((item, index) => (
-                  <tr
-                    key={item.id}
-                    className={`border-b border-slate-200/60 transition-colors ${
-                      index % 2 === 1 ? "bg-slate-50" : "bg-transparent"
-                    }`}
-                  >
-                    <td className="py-4 px-6 text-[var(--ast-global-color-3,#555)] font-medium">
-                      {item.date}
-                    </td>
-                    <td className="py-4 px-6 font-bold text-[var(--ast-global-color-2,#222)]">
-                      {item.hymnName}
-                    </td>
-                    <td className="py-4 px-6 text-[var(--ast-global-color-3,#555)]">
-                      {item.choirGroup}
-                    </td>
-                    <td className="py-4 px-6 text-slate-400 text-xs">
-                      {item.conductorOrAccompanist || "—"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+  useEffect(() => {
+    const fetchChoirData = async () => {
+      try {
+        // Edit this endpoint to your SharePoint choir route handler
+        const res = await fetch("/api/sharepoint/choir")
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const result = await res.json()
+        setChoirData(Array.isArray(result?.data) ? result.data : SAMPLE_CHOIR_DATA)
+      } catch (error) {
+        console.error("SharePoint Choir API Error:", error)
+        setChoirData(SAMPLE_CHOIR_DATA)
+      }
+    }
+
+    fetchChoirData()
+  }, [])
+
+  return (
+    <div className="container mx-auto py-10 px-4 space-y-6">
+      {/* FACEBOOK LIVE STREAMING PROMO BANNER */}
+      <div className="rounded-xl border border-blue-200 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-6 text-white shadow-md">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center md:text-left">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-200 border border-blue-400/30">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+              </span>
+              每週線上崇拜直播
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight">
+              主日崇拜直播 · 每週日上午 11:00
+            </h2>
+            <p className="text-sm text-slate-300 max-w-xl">
+              歡迎未能親臨現場的弟兄姊妹與朋友，透過我們的 Facebook 專頁參與直播與同心敬拜。
+            </p>
           </div>
+
+          <a
+            href="https://www.facebook.com/ss.rhenish"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-md hover:bg-blue-500 transition-all shrink-0"
+          >
+            <Video className="w-4 h-4" />
+            前往 Facebook 直播專頁
+            <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+          </a>
         </div>
       </div>
+
+      {/* HEADER TITLE */}
+      <div className="pt-2">
+        <h1 className="text-3xl font-bold tracking-tight">詩班獻詩</h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          查閱過往詩班獻詩名稱、詩班組別、指揮及伴奏資料與錄影下載。
+        </p>
+      </div>
+
+      {/* DATA TABLE */}
+      <DataTable columns={columns} data={choirData} />
     </div>
-  );
+  )
 }
