@@ -13,7 +13,7 @@ import { toast } from "sonner"
 export type SermonDetails = {
   date: string
   speaker: string
-  session: "lunch" | "third" | "christmas"
+  session: "lunch" | "third" | "christmas" | "joint"
   topic: string
   verse: string
   // powerpoint: string | null
@@ -61,7 +61,7 @@ function ProtectedAssetCell({
     //   return <span className="text-xs text-muted-foreground">因應講員要求未能提供</span>
     // }
     // return <span className="text-muted-foreground">N/A</span>
-    return <span className="text-xs text-muted-foreground">因應講員要求未能提供</span>
+    return <span className="text-xs text-muted-foreground">/</span>
   }
 
   const handleAccess = () => {
@@ -121,7 +121,7 @@ export const getColumns = (): ColumnDef<SermonDetails>[] => [
         case 'lunch': return <Badge className="w-15 bg-blue-50 text-blue-700 hover:bg-blue-100">午堂</Badge>
         case 'third': return <Badge className="w-15 bg-green-50 text-green-700 hover:bg-green-100">第三堂</Badge>
         case 'christmas': return <Badge className="w-15 bg-red-50 text-red-700 hover:bg-red-100">聖誕崇拜</Badge>
-        case 'joint': return <Badge className="w-15 bg-purple-50 text-purple-700 hover:bg-red-100">合堂</Badge>
+        case 'joint': return <Badge className="w-15 bg-purple-50 text-purple-700 hover:bg-purple-100">合堂</Badge>
         default: return null
       }
     },

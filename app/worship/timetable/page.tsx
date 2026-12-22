@@ -44,14 +44,6 @@ const scheduleData: ScheduleItem[] = [
     type: 'children',
   },
   {
-    id: 'prayer-room',
-    event: '祈禱關顧室',
-    time: '逢星期日 午堂聚會後',
-    target: '任何人士',
-    location: '禮堂',
-    type: 'prayer',
-  },
-  {
     id: 'prayer-monthly',
     event: '祈禱月會',
     time: '每月第四主日 上午 09:00 - 10:00',

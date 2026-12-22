@@ -19,8 +19,5 @@ export const MEETING_SCHEDULES: MeetingItem[] = [
   { id: 10, groupName: "七仁組", time: "逢星期五晚上八時正", target: "職青", location: "自家人" },
   { id: 11, groupName: "恩澤小組", time: "逢星期日下午三時半", target: "大專 / 初職", location: "自家人" },
   { id: 12, groupName: "以馬內利小組", time: "逢星期日上午十一時正", target: "初中 / 高中", location: "自家人" },
-  { id: 13, groupName: "正面管教生命小組", time: "每月第二、四週六下午三時半", target: "成人", location: "27號二樓" },
-  { id: 14, groupName: "讚美操小組", time: "每月第二、四週五晚上七時正", target: "成人", location: "二樓 / 地下禮堂" },
-  { id: 15, groupName: "週四小聚", time: "每月第四週四上午十一時正", target: "慕道者", location: "地下禮堂" },
-  { id: 16, groupName: "長者查經班", time: "每月第三週二上午十時正", target: "長者", location: "地下禮堂" },
+  { id: 13, groupName: "讚美操小組", time: "每月第二、四週五晚上七時正", target: "成人", location: "二樓 / 地下禮堂" },
 ];
