@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 
 export type WorshipSession = "lunch" | "third" | "christmas" | "joint"
 
-export type WorshipSongRow = {
+export type WorshipSongDetails = {
   id?: string | number
   date: string
   session: WorshipSession
@@ -73,7 +73,7 @@ function ProtectedAssetCell({
   )
 }
 
-export const getColumns = (): ColumnDef<WorshipSongRow>[] => [
+export const getColumns = (): ColumnDef<WorshipSongDetails>[] => [
   {
     accessorKey: "date",
     header: ({ column }) => {

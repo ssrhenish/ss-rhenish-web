@@ -2,39 +2,42 @@
 
 import React, { useEffect, useMemo, useState } from "react"
 import { Video, ExternalLink } from "lucide-react"
-import { getColumns, type ChoirHymnRow } from "./columns"
+import { getColumns, ChoirDetails } from "./columns"
 import { DataTable } from "./data"
 
-const SAMPLE_CHOIR_DATA: ChoirHymnRow[] = [
+const SAMPLE_CHOIR_DATA: ChoirDetails[] = [
   {
     id: 1,
     date: "2025-01-01",
-    hymnName: "主恩頌",
+    session: "lunch",
+    song: "主恩頌",
     choirGroup: "成年詩班",
-    conductorOrAccompanist: "指揮：陳導師 / 伴奏：林同工",
-    mp4: null,
+    mp3: null,
+    mp4: null
   },
   {
     id: 2,
     date: "2025-02-14",
-    hymnName: "十架愛",
+    session: "third",
+    song: "十架愛",
     choirGroup: "恩典詩班",
-    conductorOrAccompanist: "指揮：張導師",
-    mp4: "250214_choir_mp4",
+    mp3: null,
+    mp4: "250214_choir_mp4"
   },
   {
     id: 3,
     date: "2025-03-20",
-    hymnName: "復活的盼望",
+    session: "joint",
+    song: "復活的盼望",
     choirGroup: "以馬內利詩班",
-    conductorOrAccompanist: "伴奏：黃同工",
-    mp4: null,
-  },
+    mp3: null,
+    mp4: null
+  }
 ]
 
 export default function ChoirHymnsPage() {
   const columns = useMemo(() => getColumns(), [])
-  const [choirData, setChoirData] = useState<ChoirHymnRow[]>([])
+  const [choirData, setChoirData] = useState<ChoirDetails[]>([])
 
   useEffect(() => {
     const fetchChoirData = async () => {
@@ -43,10 +46,9 @@ export default function ChoirHymnsPage() {
         const res = await fetch("/api/sharepoint/choir")
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const result = await res.json()
-        setChoirData(Array.isArray(result?.data) ? result.data : SAMPLE_CHOIR_DATA)
+        setChoirData(result.data)
       } catch (error) {
         console.error("SharePoint Choir API Error:", error)
-        setChoirData(SAMPLE_CHOIR_DATA)
       }
     }
 
@@ -91,7 +93,7 @@ export default function ChoirHymnsPage() {
       <div className="pt-2">
         <h1 className="text-3xl font-bold tracking-tight">詩班獻詩</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          查閱過往詩班獻詩名稱、詩班組別、指揮及伴奏資料與錄影下載。
+          查閱過往詩班獻詩、詩班組別、指揮及伴奏資料與錄影下載。
         </p>
       </div>
 

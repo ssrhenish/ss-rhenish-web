@@ -7,12 +7,13 @@ import { useAuth } from "@/context/AuthContext"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-export type ChoirHymnRow = {
+export type ChoirDetails = {
   id?: string | number
   date: string
-  hymnName: string
+  session: string
+  song: string
   choirGroup: string
-  conductorOrAccompanist?: string
+  mp3: string | null
   mp4: string | null
 }
 
@@ -63,7 +64,7 @@ function ProtectedVideoCell({
   )
 }
 
-export const getColumns = (): ColumnDef<ChoirHymnRow>[] => [
+export const getColumns = (): ColumnDef<ChoirDetails>[] => [
   {
     accessorKey: "date",
     header: ({ column }) => {
@@ -96,12 +97,12 @@ export const getColumns = (): ColumnDef<ChoirHymnRow>[] => [
     },
   },
   {
-    accessorKey: "hymnName",
-    header: () => <div>獻詩名稱</div>,
+    accessorKey: "song",
+    header: () => <div>獻唱詩歌</div>,
     meta: { className: "md:w-[26%]" },
     cell: ({ row }) => (
       <span className="font-semibold text-slate-900">
-        {row.original.hymnName}
+        {row.original.song}
       </span>
     ),
   },
@@ -114,13 +115,14 @@ export const getColumns = (): ColumnDef<ChoirHymnRow>[] => [
     meta: { className: "md:w-[16%]" },
   },
   {
-    accessorKey: "conductorOrAccompanist",
-    header: () => <div>指揮 / 伴奏</div>,
-    meta: { className: "md:w-[26%]" },
+    accessorKey: "mp3",
+    header: () => <div>錄音 (MP3)</div>,
+    meta: { className: "md:w-[16%]" },
     cell: ({ row }) => (
-      <span className="text-muted-foreground">
-        {row.original.conductorOrAccompanist || "—"}
-      </span>
+      <ProtectedVideoCell
+        value={row.original.mp3 ? "按此下載" : null}
+        downloadUrl={row.original.mp3}
+      />
     ),
   },
   {
