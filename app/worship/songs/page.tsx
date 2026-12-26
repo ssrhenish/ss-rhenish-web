@@ -2,10 +2,10 @@
 
 import React, { useEffect, useMemo, useState } from "react"
 import { Video, ExternalLink } from "lucide-react"
-import { getColumns, type WorshipSongRow } from "./columns"
+import { getColumns, WorshipSongDetails } from "./columns"
 import { DataTable } from "./data"
 
-const SAMPLE_SONGS_DATA: WorshipSongRow[] = [
+const SAMPLE_SONGS_DATA: WorshipSongDetails[] = [
   {
     id: 1,
     date: "2025-01-05",
@@ -37,13 +37,13 @@ const SAMPLE_SONGS_DATA: WorshipSongRow[] = [
 
 export default function WorshipHymnsPage() {
   const columns = useMemo(() => getColumns(), [])
-  const [songsData, setSongsData] = useState<WorshipSongRow[]>([])
+  const [songsData, setSongsData] = useState<WorshipSongDetails[]>([])
 
   useEffect(() => {
     const fetchSongsData = async () => {
       try {
         // Edit this endpoint to your SharePoint songs route handler
-        const res = await fetch("/api/sharepoint/worship")
+        const res = await fetch("/api/sharepoint/songs")
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const result = await res.json()
         setSongsData(Array.isArray(result?.data) ? result.data : SAMPLE_SONGS_DATA)
