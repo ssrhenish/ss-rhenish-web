@@ -31,7 +31,7 @@ export async function GET() {
     const graphClient = Client.initWithMiddleware({ authProvider });
 
     // target SharePoint Site ID (you can get this from the SharePoint site settings or via Graph API)
-    const targetSiteId = '://chineserhenishchur.sharepoint.com,3efa0446-3556-40ae-aded-72c9f7471870,7d97306c-22fb-4d1c-ac28-3dd51be45022';
+    //const targetSiteId = '://chineserhenishchur.sharepoint.com,3efa0446-3556-40ae-aded-72c9f7471870,7d97306c-22fb-4d1c-ac28-3dd51be45022';
 
     // [DEBUG USE] print the SharePointsite data
     //const siteData = await graphClient.api(`/sites/chineserhenishchur.sharepoint.com,99008b9a-9860-4fe7-b295-a95772c5a26f,65479d3b-5d2f-431a-bc08-00a50e9f6196/drives`).get();
@@ -65,7 +65,7 @@ export async function GET() {
             mp4: fields.MediaType === 'MP4' ? item["@microsoft.graph.downloadUrl"] : null
           };
 
-          result.push(song);console.log('song details:', song);
+          result.push(song);
         }
       }
     );
